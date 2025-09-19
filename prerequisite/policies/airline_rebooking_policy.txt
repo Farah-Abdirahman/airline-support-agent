@@ -1,0 +1,7 @@
+Airline Rebooking Policy
+-----------------------
+1. Customers whose flights are canceled may rebook on the next available flight at no additional cost.
+2. Rebooking is subject to seat availability and may be requested online or via customer support.
+3. If no suitable rebooking is available, customers may opt for a refund or compensation.
+4. Rebooking requests must be made within 30 days of the original flight date.
+5. For assistance, contact customer support or use the online rebooking tool.

@@ -1,0 +1,63 @@
+[
+    {
+        "name": "check_flight_status",
+        "description": "Check flight status and disruption information",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "flight_id": {"type": "string"}
+            },
+            "required": ["flight_id"]
+        }
+    },
+    {
+        "name": "lookup_booking",
+        "description": "Look up booking details and eligibility",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "booking_id": {"type": "string"}
+            },
+            "required": ["booking_id"]
+        }
+    },
+    {
+        "name": "process_refund",
+        "description": "Process refund for canceled flights",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "booking_id": {"type": "string"},
+                "customer_id": {"type": "string"}
+            },
+            "required": ["booking_id", "customer_id"]
+        }
+    },
+    {
+        "name": "process_rebooking",
+        "description": "Rebook customer to new flight",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "booking_id": {"type": "string"},
+                "customer_id": {"type": "string"},
+                "new_flight_id": {"type": "string"}
+            },
+            "required": ["booking_id", "customer_id", "new_flight_id"]
+        }
+    },
+    {
+        "name": "process_claim",
+        "description": "Submit compensation claim",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "claim_id": {"type": "string"},
+                "customer_id": {"type": "string"},
+                "booking_id": {"type": "string"},
+                "claim_type": {"type": "string"}
+            },
+            "required": ["claim_id", "customer_id", "booking_id", "claim_type"]
+        }
+    }
+]

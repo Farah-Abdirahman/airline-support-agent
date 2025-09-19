@@ -1,0 +1,7 @@
+Airline Refund Policy
+--------------------
+1. Customers whose flights are canceled due to service disruptions are eligible for a full refund.
+2. Refunds are processed to the original payment method within 7 business days.
+3. Non-refundable tickets may be eligible for refund in case of airline-initiated cancellations.
+4. Ancillary purchases (baggage, seat selection) are refunded if unused due to cancellation.
+5. For questions, contact customer support or submit a claim via the online portal.
