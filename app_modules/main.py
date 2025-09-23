@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 import streamlit as st
 from agent_config.tools import airline
 from agent_config.rebooking_agent import RebookingAgent
+from agent_config.refund_agent import RefundAgent
 
 def main():
     st.set_page_config(
@@ -19,6 +20,16 @@ def main():
         
         if st.button("← Back to Main Menu"):
             st.session_state.show_rebooking_agent = False
+            st.experimental_rerun()
+        return
+    
+    # Check if refund agent should be shown
+    if st.session_state.get('show_refund_agent', False):
+        agent = RefundAgent()
+        agent.run_intelligent_refund_flow()
+        
+        if st.button("← Back to Main Menu"):
+            st.session_state.show_refund_agent = False
             st.experimental_rerun()
         return
     
@@ -64,20 +75,8 @@ def main():
                     st.json(result)
         
         elif "refund" in user_input.lower():
-            st.info("To process a refund, please provide your booking details.")
-            col1, col2 = st.columns(2)
-            with col1:
-                booking_id = st.text_input("Booking ID:", key="refund_booking")
-            with col2:
-                customer_id = st.text_input("Customer ID:", key="refund_customer")
-            
-            if booking_id and customer_id:
-                result = airline.process_refund(booking_id, customer_id)
-                if "error" in result:
-                    st.error(result["error"])
-                else:
-                    st.success("Refund Status:")
-                    st.json(result)
+            st.session_state.show_refund_agent = True
+            st.experimental_rerun()
         
         elif "rebook" in user_input.lower() or "change" in user_input.lower():
             st.session_state.show_rebooking_agent = True
@@ -107,7 +106,8 @@ def main():
     
     with col3:
         if st.button("💰 Request Refund"):
-            st.session_state.action = "refund"
+            st.session_state.show_refund_agent = True
+            st.experimental_rerun()
     
     with col4:
         if st.button("🔄 Rebook Flight"):

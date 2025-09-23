@@ -1,15 +1,15 @@
-# Customer Support Agent
+# Airline Customer Support Agent
 
 > [!IMPORTANT]
 > The examples provided in this repository are for experimental and educational purposes only. They demonstrate concepts and techniques but are not intended for direct use in production environments.
 
-This is a customer support agent implementation using AWS Bedrock AgentCore framework. The system provides an AI-powered customer support interface with capabilities for warranty checking, customer profile management, Google calendar integration, and Amazon Bedrock Knowledge Base retrieval.
+This is an airline customer support agent implementation using AWS Bedrock AgentCore framework. The system provides an AI-powered customer support interface with capabilities for flight booking, reservation management, flight status checking, baggage tracking, and customer profile management.
 
 ![architecture](./images/architecture.png)
 
 ## Table of Contents
 
-- [Customer Support Agent](#customer-support-agent)
+- [Airline Customer Support Agent](#airline-customer-support-agent)
   - [Table of Contents](#table-of-contents)
   - [Prerequisites](#prerequisites)
     - [AWS Account Setup](#aws-account-setup)
@@ -82,12 +82,12 @@ This is a customer support agent implementation using AWS Bedrock AgentCore fram
     ```
 
     > [!CAUTION]
-    > Please prefix all the resource name with `customersupport`.
+    > Please prefix all the resource name with `airlinesupport`.
 
 2. **Create Agentcore Gateway**
 
     ```bash
-    python scripts/agentcore_gateway.py create --name customersupport-gw
+    python scripts/agentcore_gateway.py create --name airlinesupport-gw
     ```
 
 3. **Setup Agentcore Identity**
@@ -95,9 +95,9 @@ This is a customer support agent implementation using AWS Bedrock AgentCore fram
     - **Setup Cognito Credential Provider**
 
     ```bash
-    python scripts/cognito_credentials_provider.py create --name customersupport-gateways
+    python scripts/cognito_credentials_provider.py create --name airlinesupport-gateways
 
-    python test/test_gateway.py --prompt "Check warranty with serial number MNO33333333"
+    python test/test_gateway.py --prompt "Check my flight status for booking reference ABC123"
     ```
 
     - **Setup Google Credential Provider**
@@ -105,7 +105,7 @@ This is a customer support agent implementation using AWS Bedrock AgentCore fram
     Follow instructions to setup [Google Credentials](./prerequisite/google_oauth_setup.md).
 
     ```bash
-    python scripts/google_credentials_provider.py create --name customersupport-google-calendar
+    python scripts/google_credentials_provider.py create --name airlinesupport-google-calendar
 
     python test/test_google_tool.py
     ```
@@ -113,26 +113,26 @@ This is a customer support agent implementation using AWS Bedrock AgentCore fram
 4. **Create Memory**
 
     ```bash
-    python scripts/agentcore_memory.py create --name customersupport
+    python scripts/agentcore_memory.py create --name airlinesupport
 
     python test/test_memory.py load-conversation
-    python test/test_memory.py load-prompt "My preference of gaming console is V5 Pro"
+    python test/test_memory.py load-prompt "My preferred seat is aisle seat in economy class"
     python test/test_memory.py list-memory
     ```
 
 5. **Setup Agent Runtime**
 
 > [!CAUTION]
-> Please ensure the name of the agent starts with `customersupport`.
+> Please ensure the name of the agent starts with `airlinesupport`.
     
   ```bash
-  agentcore configure --entrypoint main.py -er arn:aws:iam::<Account-Id>:role/<Role> --name customersupport<AgentName>
+  agentcore configure --entrypoint main.py -er arn:aws:iam::<Account-Id>:role/<Role> --name airlinesupport<AgentName>
   ```
 
   Use `./scripts/list_ssm_parameters.sh` to fill:
-  - `Role = ValueOf(/app/customersupport/agentcore/runtime_iam_role)`
-  - `OAuth Discovery URL = ValueOf(/app/customersupport/agentcore/cognito_discovery_url)`
-  - `OAuth client id = ValueOf(/app/customersupport/agentcore/web_client_id)`.
+  - `Role = ValueOf(/app/airlinesupport/agentcore/runtime_iam_role)`
+  - `OAuth Discovery URL = ValueOf(/app/airlinesupport/agentcore/cognito_discovery_url)`
+  - `OAuth client id = ValueOf(/app/airlinesupport/agentcore/web_client_id)`.
 
   ![configure](./images/runtime_configure.png)
 
@@ -145,7 +145,7 @@ This is a customer support agent implementation using AWS Bedrock AgentCore fram
 
   agentcore launch
 
-  python test/test_agent.py customersupport<AgentName> -p "Hi"
+  python test/test_agent.py airlinesupport<AgentName> -p "Hi"
   ```
 
   ![code](./images/code.png)
@@ -156,8 +156,25 @@ This is a customer support agent implementation using AWS Bedrock AgentCore fram
 > Streamlit app should only run on port `8501`.
 
 ```bash
-streamlit run app.py --server.port 8501 -- --agent=customersupport<AgentName>
+streamlit run app.py --server.port 8501 -- --agent=airlinesupport<AgentName>
 ```
+
+7. **Deploy to AWS App Runner**
+
+```bash
+# Push code to GitHub repository
+git add .
+git commit -m "Add App Runner deployment files"
+git push origin main
+```
+
+Then in AWS Console:
+1. Go to AWS App Runner
+2. Create Service → Source: Source code repository
+3. Connect to GitHub and select your repository
+4. Build settings: Use configuration file (apprunner.yaml)
+5. Service settings: Service name = `airlinesupport-streamlit`
+6. Create & Deploy
 
 ## Sample Queries
 
@@ -216,7 +233,7 @@ python scripts/agentcore_memory.py delete --confirm
 #### Create Cognito Credentials Provider
 
 ```bash
-python scripts/cognito_credentials_provider.py create --name customersupport-gateways
+python scripts/cognito_credentials_provider.py create --name airlinesupport-gateways
 ```
 
 #### Delete Cognito Credentials Provider
@@ -226,7 +243,7 @@ python scripts/cognito_credentials_provider.py create --name customersupport-gat
 python scripts/cognito_credentials_provider.py delete
 
 # Delete specific provider by name
-python scripts/cognito_credentials_provider.py delete --name customersupport-gateways
+python scripts/cognito_credentials_provider.py delete --name airlinesupport-gateways
 
 # Delete with confirmation skip
 python scripts/cognito_credentials_provider.py delete --confirm
@@ -237,7 +254,7 @@ python scripts/cognito_credentials_provider.py delete --confirm
 #### Create Credentials Provider
 
 ```bash
-python scripts/google_credentials_provider.py create --name customersupport-google-calendar
+python scripts/google_credentials_provider.py create --name airlinesupport-google-calendar
 python scripts/google_credentials_provider.py create --name my-provider --credentials-file /path/to/credentials.json
 ```
 
@@ -248,7 +265,7 @@ python scripts/google_credentials_provider.py create --name my-provider --creden
 python scripts/google_credentials_provider.py delete
 
 # Delete specific provider by name
-python scripts/google_credentials_provider.py delete --name customersupport-google-calendar
+python scripts/google_credentials_provider.py delete --name airlinesupport-google-calendar
 
 # Delete with confirmation skip
 python scripts/google_credentials_provider.py delete --confirm
@@ -260,10 +277,10 @@ python scripts/google_credentials_provider.py delete --confirm
 
 ```bash
 # Delete specific agent runtime by name
-python scripts/agentcore_agent_runtime.py customersupport
+python scripts/agentcore_agent_runtime.py airlinesupport
 
 # Preview what would be deleted without actually deleting
-python scripts/agentcore_agent_runtime.py --dry-run customersupport
+python scripts/agentcore_agent_runtime.py --dry-run airlinesupport
 
 # Delete any agent runtime by name
 python scripts/agentcore_agent_runtime.py <agent-name>
@@ -279,7 +296,7 @@ python scripts/google_credentials_provider.py delete
 python scripts/cognito_credentials_provider.py delete
 python scripts/agentcore_memory.py delete
 python scripts/agentcore_gateway.py delete
-python scripts/agentcore_agent_runtime.py customersupport<AgentName>
+python scripts/agentcore_agent_runtime.py airlinesupport<AgentName>
 
 rm .agentcore.yaml
 rm .bedrock_agentcore.yaml
